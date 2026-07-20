@@ -1,0 +1,294 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Studio Vargas Jr — Dallas (Jefferson Blvd, Oak Cliff)</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@75..100,500..900&family=Instrument+Sans:ital,wght@0,400;0,500;0,600;1,400&display=swap" rel="stylesheet">
+<style>
+  :root{
+    --tinta:#241419; --fondo:#faf4ef; --acento:#b4462e;
+    --acento2:#6e2a1c; --claro:#faf4ef; --wa:#25d366;
+  }
+  *{margin:0;padding:0;box-sizing:border-box}
+  html{scroll-behavior:smooth}
+  body{
+    font-family:'Instrument Sans',sans-serif; background:var(--fondo); color:var(--tinta);
+    overflow-x:hidden; position:relative;
+  }
+  body::after{
+    content:''; position:fixed; inset:0; pointer-events:none; z-index:99; opacity:.045;
+    background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='140' height='140'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='2'/%3E%3C/filter%3E%3Crect width='140' height='140' filter='url(%23n)'/%3E%3C/svg%3E");
+  }
+  .display{font-family:'Archivo',sans-serif; font-stretch:78%; font-weight:800; letter-spacing:-.015em}
+
+  .demo-bar{
+    background:var(--tinta); color:var(--claro); font-size:12.5px; text-align:center;
+    padding:9px 14px; letter-spacing:.02em;
+  }
+  .demo-bar b{color:var(--wa)}
+
+  /* ---------- hero ---------- */
+  .hero{padding:64px 24px 40px; max-width:680px; margin:0 auto; position:relative}
+  .loc{
+    font-size:12.5px; letter-spacing:.22em; text-transform:uppercase; font-weight:600;
+    color:var(--acento); display:inline-block; position:relative; margin-bottom:18px;
+    opacity:0; animation:fadeIn .6s .1s forwards;
+  }
+  .loc::after{
+    content:''; position:absolute; left:0; bottom:-5px; height:2px; width:100%;
+    background:var(--acento); transform:scaleX(0); transform-origin:left;
+    animation:draw .7s .5s cubic-bezier(.7,0,.2,1) forwards;
+  }
+  .hero h1{
+    font-size:clamp(46px,12vw,84px); line-height:.94; text-transform:uppercase; margin-bottom:20px;
+  }
+  .hero h1 .w{display:inline-block; overflow:hidden; vertical-align:top}
+  .hero h1 .w > span{
+    display:inline-block; transform:translateY(110%);
+    animation:rise .7s cubic-bezier(.2,.8,.2,1) forwards;
+  }
+  .hero .tag{
+    font-size:17px; line-height:1.55; opacity:0; max-width:47ch; margin-bottom:22px;
+    animation:fadeUp .7s .55s forwards;
+  }
+  .stars{
+    display:flex; align-items:center; gap:10px; margin-bottom:30px; font-size:14.5px; font-weight:600;
+    opacity:0; animation:fadeUp .7s .7s forwards;
+  }
+  .stars .s{color:#f4b400; letter-spacing:2px; font-size:16px}
+  .stars a{color:var(--tinta); opacity:.65; font-weight:500}
+  .btns{display:flex; gap:12px; flex-wrap:wrap; opacity:0; animation:fadeUp .7s .85s forwards}
+  .btn{
+    display:inline-flex; align-items:center; gap:9px; text-decoration:none; font-weight:700;
+    font-size:15.5px; padding:15px 24px; border-radius:12px; transition:transform .15s ease, box-shadow .15s ease;
+  }
+  .btn:hover{transform:translateY(-2px)}
+  .btn:active{transform:scale(.97)}
+  .btn-wa{background:var(--wa); color:#06301f; box-shadow:0 10px 26px rgba(37,211,102,.32)}
+  .btn-sec{background:transparent; color:var(--tinta); box-shadow:inset 0 0 0 2px var(--tinta)}
+  @keyframes rise{to{transform:translateY(0)}}
+  @keyframes fadeUp{from{opacity:0; transform:translateY(14px)}to{opacity:.85; transform:none}}
+  @keyframes fadeIn{to{opacity:1}}
+  @keyframes draw{to{transform:scaleX(1)}}
+
+  /* ---------- marquee ---------- */
+  .marq{
+    background:var(--acento); color:var(--fondo); overflow:hidden; white-space:nowrap;
+    transform:rotate(-1.4deg) scale(1.02); margin:26px -10px; padding:11px 0;
+  }
+  .marq-inner{display:inline-block; animation:scroll 22s linear infinite}
+  .marq span{
+    font-family:'Archivo'; font-weight:800; font-stretch:80%; text-transform:uppercase;
+    font-size:15px; letter-spacing:.06em; padding:0 14px;
+  }
+  @keyframes scroll{from{transform:translateX(0)}to{transform:translateX(-50%)}}
+
+  /* ---------- secciones ---------- */
+  section{padding:50px 24px; max-width:680px; margin:0 auto}
+  .rv{opacity:0; transform:translateY(22px); transition:opacity .6s ease, transform .6s ease}
+  .rv.on{opacity:1; transform:none}
+  .eyebrow{font-size:11.5px; letter-spacing:.2em; text-transform:uppercase; color:var(--acento); font-weight:700; margin-bottom:8px}
+  h2{font-size:clamp(27px,7vw,38px); text-transform:uppercase; margin-bottom:26px; line-height:1.02}
+
+  .serv{border-top:3px solid var(--tinta)}
+  .serv-row{
+    display:flex; justify-content:space-between; align-items:baseline; gap:16px;
+    padding:17px 2px; border-bottom:1px solid color-mix(in srgb, var(--tinta) 16%, transparent);
+    transition:padding-left .2s ease;
+  }
+  .serv-row:hover{padding-left:8px}
+  .serv-row .n{font-weight:600; font-size:16.5px}
+  .serv-row .d{font-size:13px; opacity:.6; margin-top:2px}
+  .serv-row .p{font-family:'Archivo'; font-weight:800; font-size:19px; white-space:nowrap; color:var(--acento)}
+
+  /* ---------- quote ---------- */
+  .quote{
+    position:relative; padding:38px 24px 30px; margin:0 24px; max-width:632px;
+  }
+  @media(min-width:680px){.quote{margin:0 auto}}
+  .quote .qmark{
+    font-family:'Archivo'; font-weight:900; font-size:110px; line-height:.6;
+    color:var(--acento); opacity:.9; display:block; margin-bottom:6px;
+  }
+  .quote p{
+    font-size:clamp(20px,5.2vw,27px); line-height:1.32; font-weight:600; font-style:italic;
+    font-family:'Instrument Sans'; margin-bottom:14px;
+  }
+  .quote .who{font-size:13px; letter-spacing:.12em; text-transform:uppercase; opacity:.55; font-weight:600}
+
+  /* ---------- chat ---------- */
+  .chat-wrap{background:var(--tinta); border-radius:24px; padding:28px 20px 22px; color:var(--claro)}
+  .chat-wrap .eyebrow{color:var(--wa)}
+  .chat-wrap h2{color:var(--claro); font-size:clamp(23px,6vw,30px)}
+  .chat-wrap .sub{font-size:14px; opacity:.75; margin:-14px 0 20px; line-height:1.5}
+  .mini{background:#0b141a; border-radius:14px; overflow:hidden; max-width:400px; margin:0 auto}
+  .mini-h{background:#1f2c34; padding:10px 14px; display:flex; align-items:center; gap:10px}
+  .mini-av{width:32px;height:32px;border-radius:50%;background:linear-gradient(135deg,#25d366,#128c7e);display:flex;align-items:center;justify-content:center;font-weight:800;font-size:13px;color:#062e23}
+  .mini-n{font-size:13.5px;font-weight:600;color:#e9edef}
+  .mini-s{font-size:11px;color:var(--wa)}
+  .mini-b{padding:14px 10px; min-height:290px; display:flex; flex-direction:column}
+  .m{max-width:84%; padding:7px 9px 5px; border-radius:8px; margin-bottom:6px; font-size:13.2px; line-height:1.35; color:#e9edef; opacity:0; transform:translateY(6px); transition:all .25s ease; white-space:pre-line}
+  .m.show{opacity:1; transform:none}
+  .m.in{background:#202c33; border-top-left-radius:0; align-self:flex-start}
+  .m.out{background:#005c4b; border-top-right-radius:0; align-self:flex-end}
+  .m .t{display:block; text-align:right; font-size:9.5px; color:#8696a0; margin-top:2px}
+  .typing2{background:#202c33; border-radius:8px; border-top-left-radius:0; width:52px; padding:10px 11px; margin-bottom:6px; display:none; align-self:flex-start}
+  .typing2.on{display:flex; gap:4px}
+  .typing2 span{width:6px;height:6px;border-radius:50%;background:#8696a0;animation:blink 1.2s infinite}
+  .typing2 span:nth-child(2){animation-delay:.2s}
+  .typing2 span:nth-child(3){animation-delay:.4s}
+  @keyframes blink{0%,80%,100%{opacity:.25}40%{opacity:1}}
+
+  /* ---------- info ---------- */
+  .info-grid{display:grid; grid-template-columns:1fr 1fr; gap:14px}
+  .card{background:color-mix(in srgb, var(--tinta) 6%, var(--fondo)); border-radius:16px; padding:20px 18px}
+  .card .l{font-size:11px; letter-spacing:.14em; text-transform:uppercase; opacity:.55; font-weight:700; margin-bottom:6px}
+  .card .v{font-size:14.5px; font-weight:600; line-height:1.5}
+  .card a{color:var(--tinta)}
+
+  /* ---------- cierre ---------- */
+  .cierre{padding-bottom:84px}
+  .caja{border:2.5px solid var(--acento); border-radius:22px; padding:28px 22px; position:relative; overflow:hidden}
+  .caja::before{
+    content:''; position:absolute; top:-40px; right:-40px; width:130px; height:130px;
+    border-radius:50%; background:var(--acento); opacity:.12;
+  }
+  .caja h3{font-family:'Archivo'; font-weight:800; font-size:22px; margin-bottom:10px; line-height:1.15; text-transform:uppercase}
+  .caja p{font-size:14.5px; line-height:1.6; opacity:.85; margin-bottom:18px}
+  .mini-cta{font-size:12px; opacity:.55; margin-top:14px; line-height:1.5}
+
+  .float-wa{
+    position:fixed; right:18px; bottom:18px; width:58px; height:58px; border-radius:50%;
+    background:var(--wa); display:flex; align-items:center; justify-content:center;
+    font-size:26px; box-shadow:0 12px 30px rgba(0,0,0,.3); text-decoration:none; z-index:50;
+    animation:pulse 2.6s ease-in-out infinite;
+  }
+  @keyframes pulse{0%,100%{transform:scale(1)}50%{transform:scale(1.07)}}
+  @media (prefers-reduced-motion: reduce){
+    .m,.rv{transition:none} .marq-inner,.float-wa{animation:none}
+    .hero h1 .w > span{animation-duration:.01s} .loc,.tag,.stars,.btns{animation-duration:.01s}
+  }
+</style>
+</head>
+<body>
+
+<div class="demo-bar">Página de muestra creada para <b>Studio Vargas Jr</b> — puede estar en línea esta misma semana</div>
+
+<header class="hero">
+  <span class="loc">Dallas (Jefferson Blvd, Oak Cliff)</span>
+  <h1 class="display" id="titulo">Studio Vargas Jr</h1>
+  <p class="tag">Corte, color y peinado con cita — llega a tu hora y sal como querías. Reserva por WhatsApp en menos de un minuto.</p>
+  <div class="stars"><span class="s">★★★★★</span> 4.7 · <a href="https://www.google.com/maps/place/?q=place_id:ChIJqzxpz5GZToYRXGhYgqol6IU" target="_blank">169 reseñas en Google</a></div>
+  <div class="btns">
+    <a class="btn btn-wa" href="#chat">💬 Reservar por WhatsApp</a>
+    <a class="btn btn-sec" href="#servicios">Ver servicios</a>
+  </div>
+</header>
+
+<div class="marq"><div class="marq-inner"><span>Citas por WhatsApp</span><span>✦</span><span>DALLAS (JEFFERSON BLVD, OAK CLIFF)</span><span>✦</span><span>Respuesta inmediata</span><span>✦</span><span>Español · English</span><span>✦</span><span>Citas por WhatsApp</span><span>✦</span><span>DALLAS (JEFFERSON BLVD, OAK CLIFF)</span><span>✦</span><span>Respuesta inmediata</span><span>✦</span><span>Español · English</span><span>✦</span></div></div>
+
+<section id="servicios" class="rv">
+  <div class="eyebrow">Lo que hacemos</div>
+  <h2 class="display">Servicios</h2>
+  <div class="serv">
+    <div class="serv-row"><div><div class="n">Corte de dama</div><div class="d">Lavado incluido</div></div><div class="p">$25+</div></div>
+<div class="serv-row"><div><div class="n">Color completo</div><div class="d">Desde raíz</div></div><div class="p">$65+</div></div>
+<div class="serv-row"><div><div class="n">Peinado / evento</div><div class="d">Ondas, recogido</div></div><div class="p">$35+</div></div>
+<div class="serv-row"><div><div class="n">Corte caballero</div><div class="d">Clásico</div></div><div class="p">$20</div></div>
+  </div>
+</section>
+
+
+
+<section id="chat" class="rv">
+  <div class="chat-wrap">
+    <div class="eyebrow">Atención automática</div>
+    <h2 class="display">Tu página responde por ti</h2>
+    <p class="sub">Cuando un cliente escribe, así se atiende solo — cita agendada, confirmada y recordada. Español o inglés, 24/7.</p>
+    <div class="mini">
+      <div class="mini-h">
+        <div class="mini-av">S</div>
+        <div>
+          <div class="mini-n">Studio Vargas Jr</div>
+          <div class="mini-s">en línea</div>
+        </div>
+      </div>
+      <div class="mini-b" id="miniBody">
+        <div class="typing2" id="typing2"><span></span><span></span><span></span></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="rv">
+  <div class="eyebrow">Encuéntranos</div>
+  <h2 class="display">Visítanos</h2>
+  <div class="info-grid">
+    <div class="card"><div class="l">Ubicación</div><div class="v"><a href="https://www.google.com/maps/place/?q=place_id:ChIJqzxpz5GZToYRXGhYgqol6IU" target="_blank">Dallas (Jefferson Blvd, Oak Cliff) — Google Maps ↗</a></div></div>
+    <div class="card"><div class="l">Teléfono</div><div class="v">+1 214-942-7171</div></div>
+    <div class="card"><div class="l">Horario</div><div class="v">Lun–Sáb<br>9:00 am – 7:00 pm</div></div>
+    <div class="card"><div class="l">Reservas</div><div class="v">Por WhatsApp, respuesta al instante</div></div>
+  </div>
+</section>
+
+<section class="cierre rv">
+  <div class="caja">
+    <h3 class="display">¿Eres quien maneja Studio Vargas Jr?</h3>
+    <p>Esta página se hizo específicamente para tu negocio — con tu nombre, tu rating real de Google, tus horarios y hasta lo que tus clientes ya dicen de ti. No existe en internet todavía. Puede estar en línea, con tu dominio y tu WhatsApp respondiendo solo, en menos de una semana.</p>
+    <a class="btn btn-wa" href="https://wa.me/1XXXXXXXXXX?text=Hola%20Dan%2C%20vi%20la%20p%C3%A1gina%20de%20Studio%20Vargas%20Jr%20y%20quiero%20saber%20m%C3%A1s">Quiero mi página funcionando →</a>
+    <div class="mini-cta">Detrás de esto hay una persona, no un robot de ventas. Escríbeme y te muestro la página en vivo con tu propio número. — Dan, Vozzy</div>
+  </div>
+</section>
+
+<a class="float-wa" href="https://wa.me/1XXXXXXXXXX?text=Hola%20Dan%2C%20vi%20la%20p%C3%A1gina%20de%20Studio%20Vargas%20Jr%20y%20quiero%20saber%20m%C3%A1s" aria-label="WhatsApp">💬</a>
+
+<script>
+// título palabra por palabra
+const h1 = document.getElementById('titulo');
+const words = h1.textContent.trim().split(/\s+/);
+h1.innerHTML = words.map((w,i)=>`<span class="w"><span style="animation-delay:${.12+i*.09}s">${w}</span></span>`).join(' ');
+
+// reveals al scroll
+const io2 = new IntersectionObserver(es=>{
+  es.forEach(e=>{ if(e.isIntersecting){ e.target.classList.add('on'); io2.unobserve(e.target);} });
+},{threshold:.18});
+document.querySelectorAll('.rv').forEach(el=>io2.observe(el));
+
+// chat
+const CONVO = [{"who": "cliente", "text": "Hola, ¿están atendiendo hoy? ¿Necesito cita?"}, {"who": "bot", "text": "¡Hola! 👋 Gracias por escribir a Studio Vargas Jr. Sí estamos atendiendo. Trabajamos con cita para no hacerte esperar — tengo hoy 4:00 pm o mañana 10:30 am. ¿Cuál te queda mejor?"}, {"who": "cliente", "text": "Hoy a las 4. ¿Qué precios manejan?"}, {"who": "bot", "text": "Te paso los principales: corte desde $25, color desde $65, peinado desde $35. ¿Qué servicio quieres para hoy?"}, {"who": "cliente", "text": "Corte nomás. Soy Luis"}, {"who": "bot", "text": "¡Listo Luis! ✅ Hoy 4:00 pm, corte. Te mando recordatorio 1 hora antes. Cualquier cambio me escribes por aquí. ¡Te esperamos!"}];
+const mb = document.getElementById('miniBody');
+const tp = document.getElementById('typing2');
+let started = false;
+function mk(item){
+  const d = document.createElement('div');
+  d.className = 'm ' + (item.who==='cliente' ? 'in' : 'out');
+  d.textContent = item.text;
+  const t = document.createElement('span'); t.className='t'; t.textContent='11:4'+Math.floor(Math.random()*9);
+  d.appendChild(t);
+  return d;
+}
+async function play(){
+  let delay = 500;
+  for(const item of CONVO){
+    await new Promise(r=>setTimeout(r, delay));
+    if(item.who==='bot'){
+      tp.classList.add('on'); mb.appendChild(tp);
+      mb.scrollTop = mb.scrollHeight;
+      await new Promise(r=>setTimeout(r, Math.min(500 + item.text.length*12, 1800)));
+      tp.classList.remove('on');
+    }
+    const m = mk(item); mb.appendChild(m);
+    requestAnimationFrame(()=>requestAnimationFrame(()=>m.classList.add('show')));
+    mb.scrollTop = mb.scrollHeight;
+    delay = item.who==='cliente' ? 1300 : 1000;
+  }
+}
+const io = new IntersectionObserver((es)=>{
+  es.forEach(e=>{ if(e.isIntersecting && !started){ started=true; play(); io.disconnect(); } });
+},{threshold:.3});
+io.observe(document.getElementById('chat'));
+</script>
+</body>
+</html>
