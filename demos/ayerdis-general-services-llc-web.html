@@ -3,13 +3,13 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>Ayerdis General Services LLC — Miami</title>
+<title>Ayerdis General Services LLC — Miami · Little Havana</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@75..100,500..900&family=Instrument+Sans:ital,wght@0,400;0,500;0,600;1,400&display=swap" rel="stylesheet">
 <style>
   :root{
-    --tinta:#241419; --fondo:#faf4ef; --acento:#b4462e;
-    --acento2:#6e2a1c; --claro:#faf4ef; --wa:#25d366;
+    --tinta:#1d1c1a; --fondo:#f4f1ea; --acento:#d97a1f;
+    --acento2:#8a4a10; --claro:#f4f1ea; --wa:#25d366;
   }
   *{margin:0;padding:0;box-sizing:border-box}
   html{scroll-behavior:smooth}
@@ -118,6 +118,34 @@
   }
   .quote .who{font-size:13px; letter-spacing:.12em; text-transform:uppercase; opacity:.55; font-weight:600}
 
+  /* ---------- resenas carrusel ---------- */
+  .revs{overflow:hidden}
+  .revs-track{
+    display:flex; gap:14px; overflow-x:auto; scroll-snap-type:x mandatory;
+    padding:4px 2px 14px; -webkit-overflow-scrolling:touch; scrollbar-width:none;
+  }
+  .revs-track::-webkit-scrollbar{display:none}
+  .rev-card{
+    min-width:82%; scroll-snap-align:center; background:color-mix(in srgb, var(--tinta) 6%, var(--fondo));
+    border-radius:18px; padding:22px 20px; position:relative;
+  }
+  @media(min-width:560px){.rev-card{min-width:60%}}
+  .rev-card .st{color:#f4b400; font-size:15px; letter-spacing:2px; margin-bottom:10px}
+  .rev-card p{font-size:16.5px; line-height:1.45; font-weight:600; font-style:italic; margin-bottom:14px}
+  .rev-card .src{display:flex; align-items:center; gap:9px; font-size:12px; opacity:.6; font-weight:600}
+  .rev-card .av{
+    width:30px;height:30px;border-radius:50%;background:var(--acento);color:var(--fondo);
+    display:flex;align-items:center;justify-content:center;font-weight:800;font-size:14px;flex-shrink:0;
+  }
+  .dots{display:flex; gap:7px; justify-content:center; margin-top:2px}
+  .dots i{width:7px;height:7px;border-radius:50%;background:var(--tinta);opacity:.2;transition:all .25s}
+  .dots i.on{opacity:1; width:20px; border-radius:10px; background:var(--acento)}
+
+  /* ---------- galeria ---------- */
+  .gal{display:grid; grid-template-columns:repeat(3,1fr); gap:10px}
+  .gal img{width:100%; aspect-ratio:1; object-fit:cover; border-radius:14px; display:block}
+  .gal img:first-child{grid-column:span 2; aspect-ratio:2/1}
+
   /* ---------- chat ---------- */
   .chat-wrap{background:var(--tinta); border-radius:24px; padding:28px 20px 22px; color:var(--claro)}
   .chat-wrap .eyebrow{color:var(--wa)}
@@ -177,9 +205,9 @@
 <div class="demo-bar">Página de muestra creada para <b>Ayerdis General Services LLC</b> — puede estar en línea esta misma semana</div>
 
 <header class="hero">
-  <span class="loc">Miami</span>
+  <span class="loc">Miami · Little Havana</span>
   <h1 class="display" id="titulo">Ayerdis General Services LLC</h1>
-  <p class="tag">Corte, color y peinado con cita — llega a tu hora y sal como querías. Reserva por WhatsApp en menos de un minuto.</p>
+  <p class="tag">Remodelación de casas en Miami — baños, cocinas, pisos y más. Trabajo garantizado y siempre puntuales. Pide tu estimado gratis por WhatsApp.</p>
   <div class="stars"><span class="s">★★★★★</span> 5.0 · <a href="https://www.google.com/maps/place/?q=place_id:ChIJ6eEqEgK32YgR5hhdHFloyJk" target="_blank">12 reseñas en Google</a></div>
   <div class="btns">
     <a class="btn btn-wa" href="#chat">💬 Reservar por WhatsApp</a>
@@ -187,20 +215,30 @@
   </div>
 </header>
 
-<div class="marq"><div class="marq-inner"><span>Citas por WhatsApp</span><span>✦</span><span>MIAMI</span><span>✦</span><span>Respuesta inmediata</span><span>✦</span><span>Español · English</span><span>✦</span><span>Citas por WhatsApp</span><span>✦</span><span>MIAMI</span><span>✦</span><span>Respuesta inmediata</span><span>✦</span><span>Español · English</span><span>✦</span></div></div>
+<div class="marq"><div class="marq-inner"><span>Citas por WhatsApp</span><span>✦</span><span>MIAMI · LITTLE HAVANA</span><span>✦</span><span>Respuesta inmediata</span><span>✦</span><span>Español · English</span><span>✦</span><span>Citas por WhatsApp</span><span>✦</span><span>MIAMI · LITTLE HAVANA</span><span>✦</span><span>Respuesta inmediata</span><span>✦</span><span>Español · English</span><span>✦</span></div></div>
 
 <section id="servicios" class="rv">
   <div class="eyebrow">Lo que hacemos</div>
   <h2 class="display">Servicios</h2>
   <div class="serv">
-    <div class="serv-row"><div><div class="n">Corte de dama</div><div class="d">Lavado incluido</div></div><div class="p">$25+</div></div>
-<div class="serv-row"><div><div class="n">Color completo</div><div class="d">Desde raíz</div></div><div class="p">$65+</div></div>
-<div class="serv-row"><div><div class="n">Peinado / evento</div><div class="d">Ondas, recogido</div></div><div class="p">$35+</div></div>
-<div class="serv-row"><div><div class="n">Corte caballero</div><div class="d">Clásico</div></div><div class="p">$20</div></div>
+    <div class="serv-row"><div><div class="n">Remodelación de baños</div><div class="d">Ducha, piso, azulejos</div></div><div class="p">Estimado gratis</div></div>
+<div class="serv-row"><div><div class="n">Remodelación de cocinas</div><div class="d">Gabinetes, tope, pisos</div></div><div class="p">Estimado gratis</div></div>
+<div class="serv-row"><div><div class="n">Pisos y azulejos</div><div class="d">Instalación completa</div></div><div class="p">Cotizar</div></div>
+<div class="serv-row"><div><div class="n">Pintura y drywall</div><div class="d">Interior y exterior</div></div><div class="p">Cotizar</div></div>
   </div>
 </section>
 
+<section class="gal-sec rv" id="galSec" style="display:none">
+  <div class="eyebrow">Nuestro trabajo</div>
+  <h2 class="display">Así se ve</h2>
+  <div class="gal" id="gal">
+    <img src="fotos/ayerdis-general-services-llc-1.jpg" alt="" onerror="this.remove()">
+    <img src="fotos/ayerdis-general-services-llc-2.jpg" alt="" onerror="this.remove()">
+    <img src="fotos/ayerdis-general-services-llc-3.jpg" alt="" onerror="this.remove()">
+  </div>
+</section>
 
+<section class="revs rv"><div class="eyebrow">Lo que ya dicen de ti</div><h2 class="display">Tus clientes hablan</h2><div class="revs-track" id="revsTrack"><div class="rev-card"><div class="st">★★★★★</div><p>“They redid my shower floor: 10 out of 10. Highly recommend.”</p><div class="src"><span class="av">G</span> Reseña real · Google Maps</div></div><div class="rev-card"><div class="st">★★★★★</div><p>“The best you can get, always on time.”</p><div class="src"><span class="av">G</span> Reseña real · Google Maps</div></div><div class="rev-card"><div class="st">★★★★★</div><p>“Excellent in their work quality.”</p><div class="src"><span class="av">G</span> Reseña real · Google Maps</div></div></div><div class="dots" id="revsDots"></div></section>
 
 <section id="chat" class="rv">
   <div class="chat-wrap">
@@ -226,23 +264,23 @@
   <div class="eyebrow">Encuéntranos</div>
   <h2 class="display">Visítanos</h2>
   <div class="info-grid">
-    <div class="card"><div class="l">Ubicación</div><div class="v"><a href="https://www.google.com/maps/place/?q=place_id:ChIJ6eEqEgK32YgR5hhdHFloyJk" target="_blank">Miami — Google Maps ↗</a></div></div>
+    <div class="card"><div class="l">Ubicación</div><div class="v"><a href="https://www.google.com/maps/place/?q=place_id:ChIJ6eEqEgK32YgR5hhdHFloyJk" target="_blank">Miami · Little Havana — Google Maps ↗</a></div></div>
     <div class="card"><div class="l">Teléfono</div><div class="v">+1 832-859-2068</div></div>
-    <div class="card"><div class="l">Horario</div><div class="v">Lun–Sáb<br>9:00 am – 7:00 pm</div></div>
+    <div class="card"><div class="l">Horario</div><div class="v">Lun–Vie: 9:00 AM – 5:00 PM<br>Sáb: 9:00 AM – 3:00 PM<br>Dom: Cerrado</div></div>
     <div class="card"><div class="l">Reservas</div><div class="v">Por WhatsApp, respuesta al instante</div></div>
   </div>
 </section>
 
 <section class="cierre rv">
   <div class="caja">
-    <h3 class="display">¿Eres quien maneja Ayerdis General Services LLC?</h3>
+    <h3 class="display">¿Eres el dueño de Ayerdis General Services LLC?</h3>
     <p>Esta página se hizo específicamente para tu negocio — con tu nombre, tu rating real de Google, tus horarios y hasta lo que tus clientes ya dicen de ti. No existe en internet todavía. Puede estar en línea, con tu dominio y tu WhatsApp respondiendo solo, en menos de una semana.</p>
-    <a class="btn btn-wa" href="https://wa.me/1XXXXXXXXXX?text=Hola%20Dan%2C%20vi%20la%20p%C3%A1gina%20de%20Ayerdis%20General%20Services%20LLC%20y%20quiero%20saber%20m%C3%A1s">Quiero mi página funcionando →</a>
+    <a class="btn btn-wa" href="https://wa.me/14696668297?text=Hola%20Dan%2C%20vi%20la%20p%C3%A1gina%20de%20Ayerdis%20General%20Services%20LLC%20y%20quiero%20saber%20m%C3%A1s">Quiero mi página funcionando →</a>
     <div class="mini-cta">Detrás de esto hay una persona, no un robot de ventas. Escríbeme y te muestro la página en vivo con tu propio número. — Dan, Vozzy</div>
   </div>
 </section>
 
-<a class="float-wa" href="https://wa.me/1XXXXXXXXXX?text=Hola%20Dan%2C%20vi%20la%20p%C3%A1gina%20de%20Ayerdis%20General%20Services%20LLC%20y%20quiero%20saber%20m%C3%A1s" aria-label="WhatsApp">💬</a>
+<a class="float-wa" href="https://wa.me/14696668297?text=Hola%20Dan%2C%20vi%20la%20p%C3%A1gina%20de%20Ayerdis%20General%20Services%20LLC%20y%20quiero%20saber%20m%C3%A1s" aria-label="WhatsApp">💬</a>
 
 <script>
 // título palabra por palabra
@@ -256,8 +294,30 @@ const io2 = new IntersectionObserver(es=>{
 },{threshold:.18});
 document.querySelectorAll('.rv').forEach(el=>io2.observe(el));
 
+// galeria: se muestra solo si alguna foto existe
+window.addEventListener('load', ()=>{
+  const g = document.getElementById('gal');
+  if(g && g.querySelectorAll('img').length > 0) document.getElementById('galSec').style.display='block';
+});
+// dots carrusel resenas + auto-avance
+const track = document.getElementById('revsTrack');
+if(track){
+  const cards = track.querySelectorAll('.rev-card');
+  const dots = document.getElementById('revsDots');
+  cards.forEach((_,i)=>{const d=document.createElement('i'); if(i===0)d.className='on'; dots.appendChild(d)});
+  track.addEventListener('scroll', ()=>{
+    const i = Math.round(track.scrollLeft / (cards[0].offsetWidth+14));
+    dots.querySelectorAll('i').forEach((d,j)=>d.className = j===i?'on':'');
+  },{passive:true});
+  let ai = 0;
+  setInterval(()=>{
+    if(document.hidden) return;
+    ai = (ai+1) % cards.length;
+    track.scrollTo({left: ai*(cards[0].offsetWidth+14), behavior:'smooth'});
+  }, 3800);
+}
 // chat
-const CONVO = [{"who": "cliente", "text": "Hola, ¿están atendiendo hoy? ¿Necesito cita?"}, {"who": "bot", "text": "¡Hola! 👋 Gracias por escribir a Ayerdis General Services LLC. Sí estamos atendiendo. Trabajamos con cita para no hacerte esperar — tengo hoy 4:00 pm o mañana 10:30 am. ¿Cuál te queda mejor?"}, {"who": "cliente", "text": "Hoy a las 4. ¿Qué precios manejan?"}, {"who": "bot", "text": "Te paso los principales: corte desde $25, color desde $65, peinado desde $35. ¿Qué servicio quieres para hoy?"}, {"who": "cliente", "text": "Corte nomás. Soy Luis"}, {"who": "bot", "text": "¡Listo Luis! ✅ Hoy 4:00 pm, corte. Te mando recordatorio 1 hora antes. Cualquier cambio me escribes por aquí. ¡Te esperamos!"}];
+const CONVO = [{"who": "cliente", "text": "Hola, quiero remodelar mi baño 🚿 ¿me pueden dar un precio?"}, {"who": "bot", "text": "¡Hola! Gracias por escribir a Ayerdis General Services 👷 Claro que sí. Para cotizarte bien, ¿me mandas 2-3 fotos del baño y me cuentas qué quieres cambiar (ducha, piso, todo)?"}, {"who": "cliente", "text": "📷📷 Quiero cambiar la ducha y el piso completo"}, {"who": "bot", "text": "¡Se ve buen proyecto! El siguiente paso es un estimado GRATIS en tu casa: el maestro va, mide y te da el precio exacto por escrito, sin compromiso. ¿Te sirve martes 10:00 am o jueves 2:00 pm?"}, {"who": "cliente", "text": "Martes está bien. Soy María"}, {"who": "bot", "text": "Agendado María ✅ Martes 10:00 am — estimado gratis. Te confirmamos el lunes por aquí y el equipo llega puntual (pregunta por eso en nuestras reseñas 😉). Si quieres, ve guardando fotos de referencia de cómo lo sueñas 🛠️"}];
 const mb = document.getElementById('miniBody');
 const tp = document.getElementById('typing2');
 let started = false;

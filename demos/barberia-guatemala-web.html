@@ -3,7 +3,7 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>Barbería Guatemala — Houston (Gulfton)</title>
+<title>Barbería Guatemala — Houston · Gulfton</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@75..100,500..900&family=Instrument+Sans:ital,wght@0,400;0,500;0,600;1,400&display=swap" rel="stylesheet">
 <style>
@@ -31,6 +31,17 @@
 
   /* ---------- hero ---------- */
   .hero{padding:64px 24px 40px; max-width:680px; margin:0 auto; position:relative}
+
+  .placa{
+    width:74px;height:74px;border-radius:50%;display:flex;flex-direction:column;
+    align-items:center;justify-content:center;margin-bottom:18px;
+    border:2.5px solid var(--tinta); position:relative;
+    background:
+      repeating-linear-gradient(-45deg, transparent 0 9px, color-mix(in srgb, var(--acento) 14%, transparent) 9px 12px);
+    opacity:0; animation:fadeIn .6s .05s forwards;
+  }
+  .placa b{font-family:'Archivo'; font-weight:900; font-size:24px; letter-spacing:.02em}
+  .placa small{font-size:8.5px; letter-spacing:.24em; font-weight:700; margin-top:1px}
   .loc{
     font-size:12.5px; letter-spacing:.22em; text-transform:uppercase; font-weight:600;
     color:var(--acento); display:inline-block; position:relative; margin-bottom:18px;
@@ -118,6 +129,34 @@
   }
   .quote .who{font-size:13px; letter-spacing:.12em; text-transform:uppercase; opacity:.55; font-weight:600}
 
+  /* ---------- resenas carrusel ---------- */
+  .revs{overflow:hidden}
+  .revs-track{
+    display:flex; gap:14px; overflow-x:auto; scroll-snap-type:x mandatory;
+    padding:4px 2px 14px; -webkit-overflow-scrolling:touch; scrollbar-width:none;
+  }
+  .revs-track::-webkit-scrollbar{display:none}
+  .rev-card{
+    min-width:82%; scroll-snap-align:center; background:color-mix(in srgb, var(--tinta) 6%, var(--fondo));
+    border-radius:18px; padding:22px 20px; position:relative;
+  }
+  @media(min-width:560px){.rev-card{min-width:60%}}
+  .rev-card .st{color:#f4b400; font-size:15px; letter-spacing:2px; margin-bottom:10px}
+  .rev-card p{font-size:16.5px; line-height:1.45; font-weight:600; font-style:italic; margin-bottom:14px}
+  .rev-card .src{display:flex; align-items:center; gap:9px; font-size:12px; opacity:.6; font-weight:600}
+  .rev-card .av{
+    width:30px;height:30px;border-radius:50%;background:var(--acento);color:var(--fondo);
+    display:flex;align-items:center;justify-content:center;font-weight:800;font-size:14px;flex-shrink:0;
+  }
+  .dots{display:flex; gap:7px; justify-content:center; margin-top:2px}
+  .dots i{width:7px;height:7px;border-radius:50%;background:var(--tinta);opacity:.2;transition:all .25s}
+  .dots i.on{opacity:1; width:20px; border-radius:10px; background:var(--acento)}
+
+  /* ---------- galeria ---------- */
+  .gal{display:grid; grid-template-columns:repeat(3,1fr); gap:10px}
+  .gal img{width:100%; aspect-ratio:1; object-fit:cover; border-radius:14px; display:block}
+  .gal img:first-child{grid-column:span 2; aspect-ratio:2/1}
+
   /* ---------- chat ---------- */
   .chat-wrap{background:var(--tinta); border-radius:24px; padding:28px 20px 22px; color:var(--claro)}
   .chat-wrap .eyebrow{color:var(--wa)}
@@ -177,17 +216,18 @@
 <div class="demo-bar">Página de muestra creada para <b>Barbería Guatemala</b> — puede estar en línea esta misma semana</div>
 
 <header class="hero">
-  <span class="loc">Houston (Gulfton)</span>
+  <div class="placa"><b>BG</b><small>EST. HTX</small></div>
+  <span class="loc">Houston · Gulfton</span>
   <h1 class="display" id="titulo">Barbería Guatemala</h1>
-  <p class="tag">Cortes con precisión, barba definida y el ambiente de barbería de barrio que ya conoces. Reserva en segundos por WhatsApp — sin llamadas, sin esperas.</p>
-  <div class="stars"><a href="https://www.google.com/maps/search/Barberia+Guatemala+Glenmont+Houston" target="_blank">Ver en Google Maps ↗</a></div>
+  <p class="tag">El corte de siempre en el corazón de Gulfton — abiertos los 7 días hasta las 8:30 pm. Reserva tu turno por WhatsApp y llega directo a la silla.</p>
+  <div class="stars"><span class="s">★★★★☆</span> 4.3 · <a href="https://www.google.com/maps/search/Barberia+Guatemala+Glenmont+Houston" target="_blank">61 reseñas en Google</a></div>
   <div class="btns">
     <a class="btn btn-wa" href="#chat">💬 Reservar por WhatsApp</a>
     <a class="btn btn-sec" href="#servicios">Ver servicios</a>
   </div>
 </header>
 
-<div class="marq"><div class="marq-inner"><span>Citas por WhatsApp</span><span>✦</span><span>HOUSTON (GULFTON)</span><span>✦</span><span>Respuesta inmediata</span><span>✦</span><span>Español · English</span><span>✦</span><span>Citas por WhatsApp</span><span>✦</span><span>HOUSTON (GULFTON)</span><span>✦</span><span>Respuesta inmediata</span><span>✦</span><span>Español · English</span><span>✦</span></div></div>
+<div class="marq"><div class="marq-inner"><span>Citas por WhatsApp</span><span>✦</span><span>HOUSTON · GULFTON</span><span>✦</span><span>Respuesta inmediata</span><span>✦</span><span>Español · English</span><span>✦</span><span>Citas por WhatsApp</span><span>✦</span><span>HOUSTON · GULFTON</span><span>✦</span><span>Respuesta inmediata</span><span>✦</span><span>Español · English</span><span>✦</span></div></div>
 
 <section id="servicios" class="rv">
   <div class="eyebrow">Lo que hacemos</div>
@@ -200,13 +240,23 @@
   </div>
 </section>
 
+<section class="gal-sec rv" id="galSec" style="display:none">
+  <div class="eyebrow">Nuestro trabajo</div>
+  <h2 class="display">Así se ve</h2>
+  <div class="gal" id="gal">
+    <img src="fotos/barberia-guatemala-1.jpg" alt="" onerror="this.remove()">
+    <img src="fotos/barberia-guatemala-2.jpg" alt="" onerror="this.remove()">
+    <img src="fotos/barberia-guatemala-3.jpg" alt="" onerror="this.remove()">
+  </div>
+</section>
 
+<section class="revs rv"><div class="eyebrow">Lo que ya dicen de ti</div><h2 class="display">Tus clientes hablan</h2><div class="revs-track" id="revsTrack"><div class="rev-card"><div class="st">★★★★★</div><p>“Alma did an excellent job. Very good price. 10 of 10.”</p><div class="src"><span class="av">G</span> Reseña real · Google Maps</div></div><div class="rev-card"><div class="st">★★★★★</div><p>“Victor: a very good and friendly barber, love the vibes.”</p><div class="src"><span class="av">G</span> Reseña real · Google Maps</div></div><div class="rev-card"><div class="st">★★★★★</div><p>“Fast and very affordable.”</p><div class="src"><span class="av">G</span> Reseña real · Google Maps</div></div></div><div class="dots" id="revsDots"></div></section>
 
 <section id="chat" class="rv">
   <div class="chat-wrap">
-    <div class="eyebrow">Atención automática</div>
-    <h2 class="display">Tu página responde por ti</h2>
-    <p class="sub">Cuando un cliente escribe, así se atiende solo — cita agendada, confirmada y recordada. Español o inglés, 24/7.</p>
+    <div class="eyebrow">Más reservas, cero llamadas perdidas</div>
+    <h2 class="display">Reserva por WhatsApp</h2>
+    <p class="sub">Así de fácil reserva un cliente — aunque la barbería esté llena y nadie pueda contestar el teléfono.</p>
     <div class="mini">
       <div class="mini-h">
         <div class="mini-av">B</div>
@@ -226,9 +276,9 @@
   <div class="eyebrow">Encuéntranos</div>
   <h2 class="display">Visítanos</h2>
   <div class="info-grid">
-    <div class="card"><div class="l">Ubicación</div><div class="v"><a href="https://www.google.com/maps/search/Barberia+Guatemala+Glenmont+Houston" target="_blank">Houston (Gulfton) — Google Maps ↗</a></div></div>
+    <div class="card"><div class="l">Ubicación</div><div class="v"><a href="https://www.google.com/maps/search/Barberia+Guatemala+Glenmont+Houston" target="_blank">Houston · Gulfton — Google Maps ↗</a></div></div>
     <div class="card"><div class="l">Teléfono</div><div class="v">+1 346-352-4571</div></div>
-    <div class="card"><div class="l">Horario</div><div class="v">Lun–Sáb<br>9:00 am – 7:00 pm</div></div>
+    <div class="card"><div class="l">Horario</div><div class="v">Lun–Sáb: 9:00 AM – 8:30 PM<br>Dom: 9:00 AM – 5:30 PM</div></div>
     <div class="card"><div class="l">Reservas</div><div class="v">Por WhatsApp, respuesta al instante</div></div>
   </div>
 </section>
@@ -237,12 +287,12 @@
   <div class="caja">
     <h3 class="display">¿Eres el dueño de Barbería Guatemala?</h3>
     <p>Esta página se hizo específicamente para tu negocio — con tu nombre, tu rating real de Google, tus horarios y hasta lo que tus clientes ya dicen de ti. No existe en internet todavía. Puede estar en línea, con tu dominio y tu WhatsApp respondiendo solo, en menos de una semana.</p>
-    <a class="btn btn-wa" href="https://wa.me/1XXXXXXXXXX?text=Hola%20Dan%2C%20vi%20la%20p%C3%A1gina%20de%20Barber%C3%ADa%20Guatemala%20y%20quiero%20saber%20m%C3%A1s">Quiero mi página funcionando →</a>
+    <a class="btn btn-wa" href="https://wa.me/14696668297?text=Hola%20Dan%2C%20vi%20la%20p%C3%A1gina%20de%20Barber%C3%ADa%20Guatemala%20y%20quiero%20saber%20m%C3%A1s">Quiero mi página funcionando →</a>
     <div class="mini-cta">Detrás de esto hay una persona, no un robot de ventas. Escríbeme y te muestro la página en vivo con tu propio número. — Dan, Vozzy</div>
   </div>
 </section>
 
-<a class="float-wa" href="https://wa.me/1XXXXXXXXXX?text=Hola%20Dan%2C%20vi%20la%20p%C3%A1gina%20de%20Barber%C3%ADa%20Guatemala%20y%20quiero%20saber%20m%C3%A1s" aria-label="WhatsApp">💬</a>
+<a class="float-wa" href="https://wa.me/14696668297?text=Hola%20Dan%2C%20vi%20la%20p%C3%A1gina%20de%20Barber%C3%ADa%20Guatemala%20y%20quiero%20saber%20m%C3%A1s" aria-label="WhatsApp">💬</a>
 
 <script>
 // título palabra por palabra
@@ -256,8 +306,30 @@ const io2 = new IntersectionObserver(es=>{
 },{threshold:.18});
 document.querySelectorAll('.rv').forEach(el=>io2.observe(el));
 
+// galeria: se muestra solo si alguna foto existe
+window.addEventListener('load', ()=>{
+  const g = document.getElementById('gal');
+  if(g && g.querySelectorAll('img').length > 0) document.getElementById('galSec').style.display='block';
+});
+// dots carrusel resenas + auto-avance
+const track = document.getElementById('revsTrack');
+if(track){
+  const cards = track.querySelectorAll('.rev-card');
+  const dots = document.getElementById('revsDots');
+  cards.forEach((_,i)=>{const d=document.createElement('i'); if(i===0)d.className='on'; dots.appendChild(d)});
+  track.addEventListener('scroll', ()=>{
+    const i = Math.round(track.scrollLeft / (cards[0].offsetWidth+14));
+    dots.querySelectorAll('i').forEach((d,j)=>d.className = j===i?'on':'');
+  },{passive:true});
+  let ai = 0;
+  setInterval(()=>{
+    if(document.hidden) return;
+    ai = (ai+1) % cards.length;
+    track.scrollTo({left: ai*(cards[0].offsetWidth+14), behavior:'smooth'});
+  }, 3800);
+}
 // chat
-const CONVO = [{"who": "cliente", "text": "Hola, ¿tienen turno para corte hoy en la tarde?"}, {"who": "bot", "text": "¡Hola! 👋 Gracias por escribir a Barbería Guatemala. Sí, hoy atendemos con normalidad. Tengo espacio a las 4:30 pm y a las 6:00 pm. ¿Cuál te queda mejor?"}, {"who": "cliente", "text": "A las 6 mejor. ¿Cuánto está el corte con barba?"}, {"who": "bot", "text": "Corte + barba está en $35. Te agendo hoy 6:00 pm entonces. ¿A nombre de quién?"}, {"who": "cliente", "text": "Carlos"}, {"who": "bot", "text": "Listo Carlos ✅ Hoy 6:00 pm, corte + barba. Te mando recordatorio 1 hora antes. Si algo cambia, respóndeme por aquí y te reacomodo sin problema. ¡Te esperamos! 💈"}];
+const CONVO = [{"who": "cliente", "text": "Hola, ¿están atendiendo? ¿Cuánto está el fade con barba?"}, {"who": "bot", "text": "¡Hola! Sí, hoy abierto hasta las 8:30 pm 💈 Fade + barba: $28. ¿Te aparto un turno para que no esperes? Tengo 6:00 pm y 7:15 pm."}, {"who": "cliente", "text": "A las 6 está bien 👍"}, {"who": "bot", "text": "Listo ✅ Hoy 6:00 pm — fade + barba, $28. Pagas en efectivo o Zelle. Te mando recordatorio antes. ¡Te esperamos!"}, {"who": "cliente", "text": "Gracias!"}, {"who": "bot", "text": "A ti 🙌 Y recuerda: abrimos los 7 días hasta las 8:30 pm (domingos hasta 5:30) por si otro día se te complica."}];
 const mb = document.getElementById('miniBody');
 const tp = document.getElementById('typing2');
 let started = false;
